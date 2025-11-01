@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fehendhoo 2.0 — Community Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 id="app-title">Fehendhoo 2.0</h1>
+    <div id="auth-area">
+      <button id="btn-login">Sign in with Google</button>
+      <button id="btn-logout" style="display:none;">Sign out</button>
+      <span id="user-name" style="margin-left:10px;"></span>
+    </div>
+    <nav>
+      <button id="nav-feed" class="nav-btn">Feed</button>
+      <button id="nav-new" class="nav-btn">New Thread</button>
+      <button id="nav-complaint" class="nav-btn">Submit Complaint</button>
+      <button id="nav-data" class="nav-btn">Finance & Rules</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="feed-section" class="page">
+      <h2>Community Feed</h2>
+      <div id="feed-list"></div>
+      <hr/>
+      <h3>Openings & Announcements</h3>
+      <div id="openings-list"></div>
+    </section>
+
+    <section id="new-section" class="page" style="display:none;">
+      <h2>Create a new thread</h2>
+      <form id="thread-form">
+        <label>Title<br/><input id="thread-title" required/></label><br/>
+        <label>Content<br/><textarea id="thread-content" rows="4" required></textarea></label><br/>
+        <label>Category
+          <select id="thread-category">
+            <option>General</option>
+            <option>Voting</option>
+            <option>Opening</option>
+            <option>Announcement</option>
+          </select>
+        </label><br/>
+        <button type="submit">Post Thread</button>
+      </form>
+    </section>
+
+    <section id="complaint-section" class="page" style="display:none;">
+      <h2>Submit a Complaint</h2>
+      <form id="complaint-form">
+        <label>Title (optional)<br/><input id="complaint-title" /></label><br/>
+        <label>Complaint<br/><textarea id="complaint-text" rows="4" required></textarea></label><br/>
+        <button type="submit">Submit Complaint</button>
+      </form>
+      <h3>Submitted complaints</h3>
+      <div id="complaint-list"></div>
+    </section>
+
+    <section id="data-section" class="page" style="display:none;">
+      <h2>Financial Data & Regulations</h2>
+      <div id="finance-data"></div>
+      <h3>Rules & Regulations</h3>
+      <div id="rules-list"></div>
+    </section>
+  </main>
+
+  <template id="thread-template">
+    <article class="thread">
+      <h4 class="title"></h4>
+      <p class="meta"></p>
+      <p class="content"></p>
+      <div class="controls">
+        <button class="vote-up">▲ <span class="up-count">0</span></button>
+        <button class="vote-down">▼ <span class="down-count">0</span></button>
+        <button class="open-votes">Show Votes</button>
+      </div>
+    </article>
+  </template>
+
+  <footer>
+    <small>Fehendhoo 2.0 — demo with Firebase (Google Sign-In)</small>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <!-- Your Firebase config (replace with your project's config) -->
+  <script src="firebase-config.js"></script>
+
+  <script src="app-firebase.js"></script>
+</body>
+</html>
